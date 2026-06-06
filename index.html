@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пираты и Пазлы — браузерная PvP игра</title>
+    <link rel="icon" type="image/png" href="assets/иконка для страницы.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=final-modal-3" />
+  </head>
+  <body>
+    <div class="sea-glow" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo-full" src="лого 2.svg" alt="Пираты и Пазлы" />
+      </div>
+      <nav>
+        <a href="#moments">Моменты игры</a>
+        <a href="#ships">Флот</a>
+        <a href="#team">Команда</a>
+        <a href="#reviews">Отзывы игроков</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+        <button class="small-cta js-fake-door" type="button">Покорить океан</button>
+    </header>
+
+    <main>
+      <section class="hero full-screen">
+        <div class="parallax hero-bg bg-layer" data-speed="0.07"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="store-card reveal">
+            <img src="assets/game-header.png" alt="Карточка игры в стиле Яндекс Игр" />
+            <div>
+              <p class="eyebrow">HeroCraft · Мидкорные · Три в ряд</p>
+              <div class="store-rating"><span>76</span> Рейтинг Яндекс Игр · ★ 4.8 оценка игроков</div>
+            </div>
+            <b>6+</b>
+          </div>
+          <img class="hero-logo reveal" src="assets/logo-pirates-puzzles-transparent.png" alt="Пираты и Пазлы" />
+          <div class="badges reveal">
+            <span><img src="assets/звезда 1.svg" alt="" />4.8 рейтинг</span>
+            <span><img src="assets/пользователи 1.svg" alt="" />500 000+ игроков</span>
+            <span><img src="assets/бой 1.svg" alt="" />PvP битвы</span>
+            <span><img src="assets/пазл 1.svg" alt="" />Match-3 головоломка</span>
+          </div>
+          <button class="primary-cta play-cta js-fake-door" type="button">ИГРАТЬ ПРЯМО СЕЙЧАС</button>
+          <p class="cta-note">Бесплатно • Без скачивания • В браузере</p>
+        </div>
+      </section>
+
+      <div class="shore-transition" aria-hidden="true">
+        <svg viewBox="0 0 1440 170" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="shoreGradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#07162d" />
+              <stop offset="58%" stop-color="#121b35" />
+              <stop offset="100%" stop-color="#461a3d" />
+            </linearGradient>
+          </defs>
+          <path class="shore-fill" d="M0,61 C132,31 273,25 421,61 C588,102 715,121 875,82 C1042,41 1180,30 1338,65 C1379,74 1414,84 1440,93 L1440,170 L0,170 Z" />
+          <path class="shore-line" d="M0,61 C132,31 273,25 421,61 C588,102 715,121 875,82 C1042,41 1180,30 1338,65 C1379,74 1414,84 1440,93" />
+        </svg>
+      </div>
+
+      <section class="section features" id="moments">
+        <div class="section-head">
+          <span class="eyebrow">Моменты игры</span>
+          <h2 class="moments-title">Посмотри, как выглядит приключение</h2>
+        </div>
+        <div class="photo-slider" aria-label="Слайдер моментов игры">
+          <article class="photo-slide">
+            <img src="assets/game-photos/slide-1.png" alt="Играй и побеждай: матч-3 поле и морская атака" />
+          </article>
+          <article class="photo-slide">
+            <img src="assets/game-photos/slide-2.png" alt="Собери сильную команду пиратов" />
+          </article>
+          <article class="photo-slide">
+            <img src="assets/game-photos/slide-3.png" alt="Сражайся с игроками в PvP" />
+          </article>
+          <article class="photo-slide">
+            <img src="assets/game-photos/slide-4.png" alt="Открывай новые корабли" />
+          </article>
+          <article class="photo-slide">
+            <img src="assets/game-photos/slide-5.png" alt="Новый игровой момент Пираты и Пазлы" />
+          </article>
+        </div>
+        <div class="ship-scroll" aria-hidden="true">
+          <div class="ship-scroll-track">
+            <img class="ship-scroll-thumb" id="shipScrollThumb" src="корабли/корабль 1.svg" alt="" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section ships" id="ships">
+        <div class="section-head ships-head section-head-action">
+          <div>
+            <span class="eyebrow">Флот</span>
+            <h2>Легендарные корабли ждут капитана</h2>
+          </div>
+          <button class="ship-claim-button" id="shipClaimButton" type="button">Получить корабль</button>
+        </div>
+        <div class="fleet-ocean" aria-label="Флот легендарных кораблей в море">
+          <figure class="fleet-ship ship-a" tabindex="0">
+            <img src="assets/ships/ship-1.png" alt="Теневой Левиафан" />
+            <figcaption class="ship-tooltip ship-tooltip-right">
+              <span class="ship-tooltip-rarity rarity-legendary">Легендарный</span>
+              <strong>Теневой Левиафан</strong>
+              <p>Бездна — раз в бой накладывает на всех врагов эффект страха, снижая их урон на 30% и скорость атаки на 20% на 8 секунд.</p>
+            </figcaption>
+          </figure>
+          <figure class="fleet-ship ship-b" tabindex="0">
+            <img src="assets/ships/ship-2.png" alt="Изумрудный Дракар" />
+            <figcaption class="ship-tooltip ship-tooltip-right">
+              <span class="ship-tooltip-rarity rarity-common">Обычный</span>
+              <strong>Изумрудный Дракар</strong>
+              <p>Попутный ветер — увеличивает скорость передвижения команды на 15% в течение 10 секунд.</p>
+            </figcaption>
+          </figure>
+          <figure class="fleet-ship ship-c" tabindex="0">
+            <img src="assets/ships/ship-3.png" alt="Золотоплавник" />
+            <figcaption class="ship-tooltip ship-tooltip-right">
+              <span class="ship-tooltip-rarity rarity-epic">Эпический</span>
+              <strong>Золотоплавник</strong>
+              <p>Штормовой залп — выпускает волну энергии, наносящую урон всем врагам по линии атаки.</p>
+            </figcaption>
+          </figure>
+          <figure class="fleet-ship ship-d" tabindex="0">
+            <img src="assets/ships/ship-4.png" alt="Император Драконов" />
+            <figcaption class="ship-tooltip ship-tooltip-right">
+              <span class="ship-tooltip-rarity rarity-legendary">Легендарный</span>
+              <strong>Император Драконов</strong>
+              <p>Дыхание дракона — вызывает огненный шторм, который поджигает всех врагов и наносит урон в течение времени.</p>
+            </figcaption>
+          </figure>
+          <figure class="fleet-ship ship-e" tabindex="0">
+            <img src="assets/ships/ship-5.png" alt="Черепной Корсар" />
+            <figcaption class="ship-tooltip ship-tooltip-left">
+              <span class="ship-tooltip-rarity rarity-rare">Редкий</span>
+              <strong>Черепной Корсар</strong>
+              <p>Абордаж — отправляет команду пиратов на вражеский корабль, временно отключая одну его способность.</p>
+            </figcaption>
+          </figure>
+          <figure class="fleet-ship ship-f" tabindex="0">
+            <img src="assets/ships/ship-6.png" alt="Кракенов Гнев" />
+            <figcaption class="ship-tooltip ship-tooltip-left">
+              <span class="ship-tooltip-rarity rarity-epic">Эпический</span>
+              <strong>Кракенов Гнев</strong>
+              <p>Щупальца глубин — призывает Кракена, который удерживает выбранного противника и не даёт ему атаковать 5 секунд.</p>
+            </figcaption>
+          </figure>
+          <figure class="fleet-ship ship-g" tabindex="0">
+            <img src="assets/ships/ship-7.png" alt="Нефритовый Призрак" />
+            <figcaption class="ship-tooltip ship-tooltip-left">
+              <span class="ship-tooltip-rarity rarity-rare">Редкий</span>
+              <strong>Нефритовый Призрак</strong>
+              <p>Туман войны — создаёт густой туман, повышая уклонение союзников на 25%.</p>
+            </figcaption>
+          </figure>
+          <figure class="fleet-ship ship-h" tabindex="0">
+            <img src="assets/ships/ship-8.png" alt="Карнавальный Мародёр" />
+            <figcaption class="ship-tooltip ship-tooltip-left">
+              <span class="ship-tooltip-rarity rarity-common">Обычный</span>
+              <strong>Карнавальный Мародёр</strong>
+              <p>Праздничный залп — выпускает фейерверки, которые ослепляют ближайших врагов и уменьшают их точность на 20%.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section characters" id="team">
+        <div class="section-head section-head-action">
+          <div>
+            <span class="eyebrow">Команда</span>
+            <h2>Собери сильную команду</h2>
+          </div>
+          <button class="team-assemble-button" id="teamAssembleButton" type="button">Собрать команду</button>
+        </div>
+        <div class="team-marquee" aria-label="Персонажи команды">
+          <div class="team-row">
+            <div class="team-track team-track-forward">
+              <article class="team-card"><img src="команда/команда 18.png" alt="Персонаж команды 18" /></article>
+              <article class="team-card"><img src="команда/команда 27.png" alt="Персонаж команды 27" /></article>
+              <article class="team-card"><img src="команда/команда 26.png" alt="Персонаж команды 26" /></article>
+              <article class="team-card"><img src="команда/команда 28.png" alt="Персонаж команды 28" /></article>
+              <article class="team-card"><img src="команда/команда 14.png" alt="Персонаж команды 14" /></article>
+              <article class="team-card"><img src="команда/команда 15.png" alt="Персонаж команды 15" /></article>
+              <article class="team-card"><img src="команда/команда 3.png" alt="Персонаж команды 3" /></article>
+              <article class="team-card"><img src="команда/команда 1.png" alt="Персонаж команды 1" /></article>
+              <article class="team-card"><img src="команда/команда 20.png" alt="Персонаж команды 20" /></article>
+              <article class="team-card"><img src="команда/команда 24.png" alt="Персонаж команды 24" /></article>
+              <article class="team-card"><img src="команда/команда 12.png" alt="Персонаж команды 12" /></article>
+              <article class="team-card"><img src="команда/команда 25.png" alt="Персонаж команды 25" /></article>
+              <article class="team-card"><img src="команда/команда 23.png" alt="Персонаж команды 23" /></article>
+              <article class="team-card"><img src="команда/команда 19.png" alt="Персонаж команды 19" /></article>
+
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 18.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 27.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 26.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 28.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 14.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 15.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 3.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 1.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 20.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 24.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 12.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 25.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 23.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 19.png" alt="" /></article>
+            </div>
+          </div>
+
+          <div class="team-row">
+            <div class="team-track team-track-backward">
+              <article class="team-card"><img src="команда/команда 5.png" alt="Персонаж команды 5" /></article>
+              <article class="team-card"><img src="команда/команда 22.png" alt="Персонаж команды 22" /></article>
+              <article class="team-card"><img src="команда/команда 8.png" alt="Персонаж команды 8" /></article>
+              <article class="team-card"><img src="команда/команда 16.png" alt="Персонаж команды 16" /></article>
+              <article class="team-card"><img src="команда/команда 17.png" alt="Персонаж команды 17" /></article>
+              <article class="team-card"><img src="команда/команда 2.png" alt="Персонаж команды 2" /></article>
+              <article class="team-card"><img src="команда/команда 7.png" alt="Персонаж команды 7" /></article>
+              <article class="team-card"><img src="команда/команда 21.png" alt="Персонаж команды 21" /></article>
+              <article class="team-card"><img src="команда/команда 11.png" alt="Персонаж команды 11" /></article>
+              <article class="team-card"><img src="команда/команда 9.png" alt="Персонаж команды 9" /></article>
+              <article class="team-card"><img src="команда/комнда 10.png" alt="Персонаж команды 10" /></article>
+              <article class="team-card"><img src="команда/команда 13.png" alt="Персонаж команды 13" /></article>
+              <article class="team-card"><img src="команда/команда 4.png" alt="Персонаж команды 4" /></article>
+              <article class="team-card"><img src="команда/команда 6.png" alt="Персонаж команды 6" /></article>
+
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 5.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 22.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 8.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 16.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 17.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 2.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 7.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 21.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 11.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 9.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/комнда 10.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 13.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 4.png" alt="" /></article>
+              <article class="team-card" aria-hidden="true"><img src="команда/команда 6.png" alt="" /></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section social" id="reviews">
+        <div class="section-head">
+          <span class="eyebrow">Отзывы игроков</span>
+          <h2>Игроки не могут оторваться от игры</h2>
+        </div>
+        <div class="review-marquee" aria-label="Отзывы игроков">
+          <div class="review-row">
+            <div class="review-track review-track-forward">
+              <article class="review-marquee-card"><img src="отзывы/image 268.svg" alt="Отзыв игрока 1" /></article>
+              <article class="review-marquee-card"><img src="отзывы/image 269.svg" alt="Отзыв игрока 2" /></article>
+              <article class="review-marquee-card"><img src="отзывы/image 270.svg" alt="Отзыв игрока 2" /></article>
+              <article class="review-marquee-card"><img src="отзывы/image 271.svg" alt="Отзыв игрока 4" /></article>
+              <article class="review-marquee-card"><img src="отзывы/image 272.svg" alt="Отзыв игрока 3" /></article>
+              <article class="review-marquee-card"><img src="отзывы/image 273.svg" alt="Отзыв игрока 6" /></article>
+              <article class="review-marquee-card"><img src="отзывы/image 274.svg" alt="Отзыв игрока 4" /></article>
+              <article class="review-marquee-card"><img src="отзывы/image 275.svg" alt="Отзыв игрока 8" /></article>
+              <article class="review-marquee-card"><img src="отзывы/image 276.svg" alt="Отзыв игрока 5" /></article>
+
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 268.svg" alt="" /></article>
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 269.svg" alt="" /></article>
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 270.svg" alt="" /></article>
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 271.svg" alt="" /></article>
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 272.svg" alt="" /></article>
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 273.svg" alt="" /></article>
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 274.svg" alt="" /></article>
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 275.svg" alt="" /></article>
+              <article class="review-marquee-card" aria-hidden="true"><img src="отзывы/image 276.svg" alt="" /></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Коротко о главном</h2>
+        </div>
+        <div class="faq-columns">
+          <div class="faq-column">
+            <details open>
+              <summary>Что это за игра?</summary>
+              <p>PvP-головоломка, где Match-3 превращается в морской бой.</p>
+            </details>
+            <details>
+              <summary>Чем отличается от обычных «три в ряд»?</summary>
+              <p>Каждая комбинация атакует, защищает или усиливает корабль.</p>
+            </details>
+            <details>
+              <summary>Можно играть бесплатно?</summary>
+              <p>Да, старт бесплатный.</p>
+            </details>
+            <details>
+              <summary>Нужно скачивать игру?</summary>
+              <p>Нет, игра запускается прямо в браузере.</p>
+            </details>
+          </div>
+          <div class="faq-column">
+            <details>
+              <summary>Есть PvP?</summary>
+              <p>Да, можно сражаться с другими игроками.</p>
+            </details>
+            <details>
+              <summary>Можно собирать корабли?</summary>
+              <p>Да, открывайте новые корабли и усиливайте флот.</p>
+            </details>
+            <details>
+              <summary>Есть герои и команда?</summary>
+              <p>Да, у капитанов и экипажа есть свои способности.</p>
+            </details>
+            <details>
+              <summary>Подойдёт новичкам?</summary>
+              <p>Да, обучение помогает быстро разобраться.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="shore-transition final-transition" aria-hidden="true">
+        <svg viewBox="0 0 1440 170" preserveAspectRatio="none">
+          <path class="shore-fill" d="M0,0 H1440 V96 C1334,58 1201,54 1054,84 C870,122 696,118 494,78 C300,41 142,46 0,92 Z" />
+          <path class="shore-line" d="M0,92 C142,46 300,41 494,78 C696,118 870,122 1054,84 C1201,54 1334,58 1440,96" />
+        </svg>
+      </div>
+
+      <section class="final full-screen">
+        <div class="final-bg"></div>
+        <img class="final-captain final-captain-left" src="assets/generated/final-left-cutout.png" alt="Капитан с саблей" />
+        <img class="final-captain final-captain-right" src="assets/generated/final-right-cutout.png" alt="Рыжая пиратка" />
+        <img class="final-pirate" src="assets/loading-poster.png" alt="Рыжая пиратка зовет в приключение" />
+        <div class="final-content">
+          <h2>Стань легендой морей</h2>
+          <p>Собери лучший корабль.<br />Побеждай соперников.<br />Поднимись на вершину рейтинга.</p>
+          <button class="primary-cta play-cta js-fake-door">НАЧАТЬ ПРИКЛЮЧЕНИЕ</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="ship-reward-modal" id="shipRewardModal" role="dialog" aria-modal="true" aria-labelledby="shipRewardTitle">
+      <div class="ship-reward-card">
+        <button class="guide-close" id="shipRewardClose" aria-label="Закрыть">×</button>
+        <h2 id="shipRewardTitle">Капитан, на каком корабле отправляемся?</h2>
+        <p class="ship-reward-copy" id="shipRewardCopy">Сейчас рулетка определит, какой легендарный флагман станет твоим.</p>
+        <div class="ship-reward-stage" id="shipRewardStage">
+          <div class="ship-reward-roulette" id="shipRewardRoulette">
+            <div class="ship-reward-marker"></div>
+            <div class="ship-reward-track" id="shipRewardTrack" aria-live="polite"></div>
+          </div>
+          <div class="ship-reward-result" id="shipRewardResult">
+            <figure class="ship-reward-result-figure">
+              <img id="shipRewardImage" alt="" />
+            </figure>
+            <div class="ship-reward-info" id="shipRewardInfo">
+              <span class="ship-tooltip-rarity rarity-legendary" id="shipRewardRarity">Легендарный</span>
+              <strong id="shipRewardName"></strong>
+              <p id="shipRewardAbility"></p>
+            </div>
+          </div>
+        </div>
+        <div class="ship-reward-actions">
+          <button class="primary-cta play-cta js-fake-door ship-reward-cta" id="shipOceanButton" type="button">Покорить океан</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-draw-modal" id="teamDrawModal" role="dialog" aria-modal="true" aria-labelledby="teamDrawTitle">
+      <div class="team-draw-card">
+        <button class="guide-close" id="teamDrawClose" aria-label="Закрыть">×</button>
+        <h2 id="teamDrawTitle">Капитан, собираем твою команду</h2>
+        <p class="team-draw-copy" id="teamDrawCopy">Сейчас выпадут 5 героев, которые готовы отправиться с тобой покорять океан.</p>
+        <div class="team-draw-grid" id="teamDrawGrid" aria-live="polite">
+          <article class="team-draw-slot"><div class="team-draw-back"><span>?</span></div><img alt="" /></article>
+          <article class="team-draw-slot"><div class="team-draw-back"><span>?</span></div><img alt="" /></article>
+          <article class="team-draw-slot"><div class="team-draw-back"><span>?</span></div><img alt="" /></article>
+          <article class="team-draw-slot"><div class="team-draw-back"><span>?</span></div><img alt="" /></article>
+          <article class="team-draw-slot"><div class="team-draw-back"><span>?</span></div><img alt="" /></article>
+        </div>
+        <div class="team-draw-actions">
+          <button class="team-reroll-button" id="teamRerollButton" type="button">СОБРАТЬ ЗАНОВО</button>
+          <button class="primary-cta play-cta team-draw-cta js-fake-door" id="teamOceanButton" type="button">Покорить океан</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fake-door-modal" id="fakeDoorModal" role="dialog" aria-modal="true" aria-labelledby="fakeDoorTitle">
+      <div class="fake-door-card">
+        <button class="guide-close" id="fakeDoorClose" aria-label="Закрыть">×</button>
+        <img class="fake-door-captain" src="добрый пират.png" alt="Добрый пират" />
+        <div class="fake-door-body">
+          <h2 id="fakeDoorTitle">Капитан, мы<br />уже готовим<br />отплытие</h2>
+          <p>Вторая версия ещё в разработке, но твой интерес уже зафиксирован. Как только море будет готово к новому походу, мы будем знать, что тебя точно стоит звать на борт первым.</p>
+          <button class="fake-door-confirm" id="fakeDoorConfirm" type="button">ПОНЯЛ, ЖДУ ПУТЕШЕСТВИЕ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="blackbeard-guide" id="blackbeardGuide" aria-live="polite" aria-hidden="true">
+      <div class="blackbeard-panel">
+        <img class="blackbeard-image" id="blackbeardImage" src="борода.png" alt="Чёрная Борода" />
+        <div class="blackbeard-bubble">
+          <button class="guide-close blackbeard-close" id="blackbeardClose" aria-label="Закрыть">×</button>
+          <div class="blackbeard-copy" id="blackbeardCopy">
+            <p>ХО-ХО-ХО! Очередной смелый капитан?</p>
+            <p>Меня зовут Чёрная Борода!</p>
+            <p>Я самый опасный пират этих морей. Сотни капитанов пытались победить меня… и все отправились кормить рыб!</p>
+            <p>А ты рискнёшь бросить мне вызов?</p>
+          </div>
+          <div class="blackbeard-actions" id="blackbeardActions">
+            <button class="blackbeard-button blackbeard-button-primary" id="blackbeardChallenge" type="button">Бросить вызов</button>
+            <button class="blackbeard-button blackbeard-button-secondary" id="blackbeardEscape" type="button">Сбежать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="site.js?v=final-modal-3"></script>
+  </body>
+</html>
